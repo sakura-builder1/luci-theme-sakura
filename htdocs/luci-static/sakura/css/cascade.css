@@ -4753,6 +4753,7 @@ body #maincontent .cbi-tabcontainer > .cbi-value:nth-of-type(2n),
 body #maincontent .container > .cbi-section .cbi-section-node:nth-of-type(2n),
 body #maincontent .cbi-section[id] .cbi-section-node:nth-of-type(4n+4) {
 	background-color: transparent !important;
+}
 
 /* ================================================================
    ==== v14 · 卡片玻璃调透（原来 55% 白在浅色背景上像白框）====
@@ -4969,4 +4970,24 @@ body .main .main-left .nav li > a[data-name="network_guide"]::before {
 body .main .main-left .nav li .menu::before,
 body .main .main-left .nav li a:first-child::before {
 	background-image: url('/luci-static/sakura/icon/anime/gift.png') !important;
+}
+
+/* ================================================================
+   ==== v18 · 占位行定位参考系修正（新版真 <table> 带 tfoot）====
+   ==== 原 .tr.placeholder > .td 以 .table 为参照，文字会压到页脚行 ====
+   ================================================================ */
+body #maincontent table.cbi-section-table tr.placeholder { position: relative !important; }
+body #maincontent table.cbi-section-table tr.placeholder > .td { top: auto !important; bottom: 0 !important; }
+
+/* ================================================================
+   ==== v19 · 新版 dockerman 概述页 4 个统计块 ====
+   ==== 新版换成 inline style 的无 class div，.status .block 匹配不到 ====
+   ================================================================ */
+body #maincontent div[style*="grid-template-columns"] > a > div {
+	background-color: rgba(255, 255, 255, var(--blur-opacity, 0.34)) !important;
+	backdrop-filter: blur(24px) saturate(1.45) !important;
+	-webkit-backdrop-filter: blur(24px) saturate(1.45) !important;
+	border: 1px solid rgba(255, 255, 255, 0.6) !important;
+	border-radius: 16px !important;
+	box-shadow: 0 8px 24px rgba(120, 80, 120, 0.12) !important;
 }
